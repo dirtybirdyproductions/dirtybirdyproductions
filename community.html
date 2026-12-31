@@ -25,6 +25,13 @@
     .intro { max-width:690px;color:#d2d0c7;line-height:1.55; }
     .notice { display:inline-block;margin-top:8px;padding:9px 12px;border:1px solid rgba(216,255,56,.45);color:var(--lime);font-size:12px;font-weight:800; }
     .community-grid { display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:30px; }
+    .evolution { grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:2px; }
+    .evolution-card { position:relative;padding:18px;border:2px solid var(--line);border-radius:8px;background:rgba(17,17,17,.82); }
+    .evolution-card h3 { margin:0 0 8px;font-size:24px; }
+    .evolution-card p { min-height:42px;margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.45; }
+    .path-vote { width:100%;min-height:42px;border:1px solid var(--lime);border-radius:3px;background:transparent;color:var(--lime);cursor:pointer;font-weight:900;text-transform:uppercase; }
+    .path-vote:hover,.path-vote.leading { background:var(--lime);color:var(--ink); }
+    .evolution-status { grid-column:1/-1;margin:0;padding:12px;border:1px solid rgba(216,255,56,.45);color:var(--lime);font-size:12px;font-weight:800;text-align:center;text-transform:uppercase; }
     .profile,.ideas { border:2px solid var(--line);border-radius:8px;background:rgba(17,17,17,.82); }
     .profile { align-self:start;overflow:hidden; }
     .cover { height:130px;background:linear-gradient(135deg,var(--lime),#586b9e 52%,var(--orange));position:relative; }
@@ -61,6 +68,7 @@
       .nav-links a:not(.button-link) { display:none; }
       main { padding-top:38px; }
       .community-grid { grid-template-columns:1fr; }
+      .evolution { grid-template-columns:1fr; }
       .idea-form { grid-template-columns:1fr; }
     }
   </style>
@@ -84,6 +92,25 @@
     <div class="notice">LOCAL CREATOR MODE &mdash; human ideas first</div>
 
     <section class="community-grid" aria-label="Editable profile and community ideas">
+      <section class="evolution" aria-label="Community evolution paths">
+        <article class="evolution-card">
+          <h3>Ride worlds</h3>
+          <p>Trails, meetups, group rides, safety tools, and live ride maps.</p>
+          <button class="path-vote" type="button" data-path="Ride worlds">Choose ride worlds</button>
+        </article>
+        <article class="evolution-card">
+          <h3>Media worlds</h3>
+          <p>YouTube growth, short films, merchandise, profiles, and community stories.</p>
+          <button class="path-vote" type="button" data-path="Media worlds">Choose media worlds</button>
+        </article>
+        <article class="evolution-card">
+          <h3>VR worlds</h3>
+          <p>SBS glasses, 3D universes, NPC agents, and playable experiences.</p>
+          <button class="path-vote" type="button" data-path="VR worlds">Choose VR worlds</button>
+        </article>
+        <div class="evolution-status" id="evolution-status">Community path: no choice recorded</div>
+      </section>
+
       <aside class="profile">
         <div class="cover" id="cover">
           <div class="avatar" id="avatar">DB</div>
@@ -160,6 +187,26 @@
       theme: "lime"
     };
     let ideas = JSON.parse(localStorage.getItem("dirtyBirdyIdeas") || "[]");
+    let pathVotes = JSON.parse(localStorage.getItem("dirtyBirdyPathVotes") || '{"Ride worlds":0,"Media worlds":0,"VR worlds":0}');
+
+    function renderPaths() {
+      const entries = Object.entries(pathVotes);
+      const highest = Math.max(...entries.map((entry) => entry[1]));
+      document.querySelectorAll(".path-vote").forEach((button) => {
+        const path = button.dataset.path;
+        button.textContent = `${path}: ${pathVotes[path] || 0} votes`;
+        button.classList.toggle("leading", highest > 0 && pathVotes[path] === highest);
+      });
+      if (highest > 0) {
+        const leaders = entries.filter((entry) => entry[1] === highest).map((entry) => entry[0]);
+        document.querySelector("#evolution-status").textContent =
+          leaders.length === 1
+            ? `Community path leading: ${leaders[0]}`
+            : `Community path tie: ${leaders.join(" / ")}`;
+      } else {
+        document.querySelector("#evolution-status").textContent = "Community path: no choice recorded";
+      }
+    }
 
     function applyProfile() {
       document.querySelector("#display-name").textContent = profile.name;
@@ -237,8 +284,18 @@
       renderIdeas();
     });
 
+    document.querySelectorAll(".path-vote").forEach((button) => {
+      button.addEventListener("click", () => {
+        const path = button.dataset.path;
+        pathVotes[path] = (pathVotes[path] || 0) + 1;
+        localStorage.setItem("dirtyBirdyPathVotes", JSON.stringify(pathVotes));
+        renderPaths();
+      });
+    });
+
     applyProfile();
     renderIdeas();
+    renderPaths();
   </script>
 </body>
 </html>
