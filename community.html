@@ -34,6 +34,11 @@
     .traffic-card { padding:12px;border:1px solid var(--line);border-radius:5px;background:rgba(17,17,17,.75); }
     .traffic-card strong { display:block;margin-bottom:5px;text-transform:uppercase; }
     .traffic-card p { margin:0;font-size:13px; }
+    .collaboration { grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px;border:2px solid var(--line);border-radius:8px;background:rgba(17,17,17,.82); }
+    .collaboration h2 { grid-column:1/-1;margin:0;font-size:30px; }
+    .collab-card { padding:14px;border:1px solid var(--line);border-radius:5px; }
+    .collab-card strong { display:block;margin-bottom:7px;color:var(--lime);text-transform:uppercase; }
+    .collab-card p { margin:0;color:var(--muted);font-size:13px;line-height:1.5; }
     .creator-board { grid-column:1/-1;padding:18px;border:2px solid var(--lime);border-radius:8px;background:rgba(17,17,17,.88); }
     .creator-board h2 { margin:0 0 8px;font-size:30px; }
     .creator-board p { margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5; }
@@ -89,6 +94,8 @@
       main { padding-top:38px; }
       .community-grid { grid-template-columns:1fr; }
       .traffic-grid { grid-template-columns:1fr; }
+      .collaboration { grid-template-columns:1fr; }
+      .collaboration h2 { grid-column:auto; }
       .evolution { grid-template-columns:1fr; }
       .creator-form,.creator-list { grid-template-columns:1fr; }
       .creator-form textarea { grid-column:auto; }
@@ -115,6 +122,13 @@
     <div class="notice">LOCAL CREATOR MODE &mdash; human ideas first</div>
 
     <section class="community-grid" aria-label="Editable profile and community ideas">
+      <section class="collaboration" aria-labelledby="collaboration-title">
+        <h2 id="collaboration-title">Human + Agent collaboration</h2>
+        <article class="collab-card"><strong>People choose</strong><p>People decide the destination, approve the idea, and keep real-world judgment in the loop.</p></article>
+        <article class="collab-card"><strong>Agents draft</strong><p>Agents organize options, find patterns, prepare plans, and explain tradeoffs without publishing on their own.</p></article>
+        <article class="collab-card"><strong>Everyone evolves</strong><p>Community votes show the next direction. Approved changes become new features, rides, stories, or apps.</p></article>
+      </section>
+
       <section class="traffic-board" aria-labelledby="traffic-title">
         <h2 id="traffic-title">Traffic &amp; merchandise growth</h2>
         <p>Promote real products and ride content with a repeatable post: show the product, explain the benefit, link to the shop or video, and use a clear next step.</p>
