@@ -7,6 +7,7 @@
   <title>Dirty Birdy VR | Immersive Experiences</title>
   <meta name="description" content="Original virtual reality worlds and immersive experiences from Dirty Birdy Productions.">
   <link rel="stylesheet" href="/action-wheel.css">
+  <link rel="stylesheet" href="/bird-background.css">
   <style>
     :root {
       --ink: #090d12;
@@ -524,6 +525,7 @@
   </style>
 </head>
 <body>
+  <canvas id="bird-background" class="bird-background" aria-hidden="true"></canvas>
   <header class="shell">
     <nav aria-label="Main navigation">
       <a class="brand" href="/"><span class="mark">DB</span><span>Dirty Birdy<br>Productions</span></a>
@@ -621,6 +623,7 @@
     <button class="wheel-toggle" type="button" aria-label="Open quick navigation" aria-expanded="false">Menu</button>
   </div>
   <script src="/action-wheel.js"></script>
+  <script src="/bird-background.js"></script>
   <script>
     const modeToggle = document.querySelector("#mode-toggle");
     const sbsMode = document.querySelector("#sbs-mode");

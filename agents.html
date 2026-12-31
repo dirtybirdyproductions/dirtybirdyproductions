@@ -7,6 +7,7 @@
   <title>Dirty Birdy AI Crew | Human-led ideas</title>
   <meta name="description" content="Try the Dirty Birdy sample AI crew for ride, video, and merch ideas. People stay in charge.">
   <link rel="stylesheet" href="/action-wheel.css">
+  <link rel="stylesheet" href="/bird-background.css">
   <style>
     :root {
       --black: #111111;
@@ -181,6 +182,7 @@
   </style>
 </head>
 <body>
+  <canvas id="bird-background" class="bird-background" aria-hidden="true"></canvas>
   <header class="shell">
     <nav aria-label="Main navigation">
       <a class="brand" href="/" aria-label="Dirty Birdy Productions home">
@@ -280,6 +282,7 @@
     <button class="wheel-toggle" type="button" aria-label="Open quick navigation" aria-expanded="false">Menu</button>
   </div>
   <script src="/action-wheel.js"></script>
+  <script src="/bird-background.js"></script>
 
   <script>
     const messages = document.querySelector("#messages");
