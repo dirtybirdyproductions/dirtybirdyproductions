@@ -27,6 +27,13 @@
     .platform-rule { grid-column:1/-1;padding:18px;border:2px solid var(--orange);border-radius:8px;background:rgba(255,90,36,.10); }
     .platform-rule h2 { margin:0 0 8px;font-size:28px;color:var(--orange); }
     .platform-rule p { margin:0;color:var(--paper);font-size:14px;line-height:1.55; }
+    .traffic-board { grid-column:1/-1;padding:18px;border:2px solid var(--lime);border-radius:8px;background:rgba(216,255,56,.07); }
+    .traffic-board h2 { margin:0 0 8px;font-size:30px; }
+    .traffic-board p { margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5; }
+    .traffic-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+    .traffic-card { padding:12px;border:1px solid var(--line);border-radius:5px;background:rgba(17,17,17,.75); }
+    .traffic-card strong { display:block;margin-bottom:5px;text-transform:uppercase; }
+    .traffic-card p { margin:0;font-size:13px; }
     .creator-board { grid-column:1/-1;padding:18px;border:2px solid var(--lime);border-radius:8px;background:rgba(17,17,17,.88); }
     .creator-board h2 { margin:0 0 8px;font-size:30px; }
     .creator-board p { margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5; }
@@ -81,6 +88,7 @@
       .nav-links a:not(.button-link) { display:none; }
       main { padding-top:38px; }
       .community-grid { grid-template-columns:1fr; }
+      .traffic-grid { grid-template-columns:1fr; }
       .evolution { grid-template-columns:1fr; }
       .creator-form,.creator-list { grid-template-columns:1fr; }
       .creator-form textarea { grid-column:auto; }
@@ -107,6 +115,16 @@
     <div class="notice">LOCAL CREATOR MODE &mdash; human ideas first</div>
 
     <section class="community-grid" aria-label="Editable profile and community ideas">
+      <section class="traffic-board" aria-labelledby="traffic-title">
+        <h2 id="traffic-title">Traffic &amp; merchandise growth</h2>
+        <p>Promote real products and ride content with a repeatable post: show the product, explain the benefit, link to the shop or video, and use a clear next step.</p>
+        <div class="traffic-grid">
+          <article class="traffic-card"><strong>Short video</strong><p>Post one ride highlight, merch reveal, or build update. Keep the first two seconds focused.</p></article>
+          <article class="traffic-card"><strong>Group ride</strong><p>Share a legal meet point, safety details, and one clear YouTube or merchandise call to action.</p></article>
+          <article class="traffic-card"><strong>Merch drop</strong><p>Show the item, size or use, price, availability, and direct shop link. No fake discounts or false urgency.</p></article>
+        </div>
+      </section>
+
       <section class="platform-rule" aria-labelledby="platform-rule-title">
         <h2 id="platform-rule-title">Try it free. Unlock it once.</h2>
         <p>Users explore freely, vote on the direction of the platform, and choose a one-time $1 unlock after they see value. No payment is collected on this demo. Community enhancements and agent ideas remain open to participation.</p>

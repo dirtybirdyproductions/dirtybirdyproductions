@@ -303,6 +303,21 @@
     .card.featured .card-number { color: var(--black); }
     .card.featured p { color: #2c1710; }
 
+    .promo-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      margin: 0 0 70px;
+      padding: 22px;
+      border: 2px solid var(--lime);
+      border-radius: 8px;
+      background: rgba(216,255,56,.06);
+    }
+    .promo-strip h2 { margin: 0 0 6px; font-size: 30px; text-transform: uppercase; }
+    .promo-strip p { margin: 0; color: var(--gray); font-family: Arial, sans-serif; font-size: 14px; }
+    .promo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     footer {
       border-top: 2px solid rgba(243,239,228,.16);
       padding: 28px 0 38px;
@@ -325,6 +340,7 @@
       .bike-card { justify-self: center; max-height: 480px; box-shadow: 10px 10px 0 var(--lime); }
       .section-head { align-items: start; flex-direction: column; gap: 8px; }
       .content-grid { grid-template-columns: 1fr; }
+      .promo-strip { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -437,6 +453,17 @@
             <p>New merchandise drops announced on YouTube and social media.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="shell promo-strip" aria-label="Promotion and traffic">
+      <div>
+        <h2>Turn every ride into traffic</h2>
+        <p>Share a short ride clip, add a merch link, and send people to the next ride or shop drop.</p>
+      </div>
+      <div class="promo-actions">
+        <a class="button" href="https://www.youtube.com/results?search_query=Dirty+Birdy+Productions" target="_blank" rel="noopener">Create video</a>
+        <a class="button secondary" href="/community.html">Share an idea</a>
       </div>
     </section>
   </main>
