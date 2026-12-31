@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Dirty Birdy Community | Profiles & Ideas</title>
+  <link rel="stylesheet" href="/action-wheel.css">
+  <link rel="stylesheet" href="/bird-background.css">
+  <style>
+    :root { --ink:#111111; --paper:#f3efe4; --lime:#d8ff38; --orange:#ff5a24; --muted:#aaa99f; --line:rgba(243,239,228,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--paper); background:rgba(17,17,17,.94); font-family:Arial,sans-serif; }
+    a { color:inherit;text-decoration:none; }
+    button,input,textarea,select { font:inherit; }
+    .shell { width:min(1120px,calc(100% - 40px)); margin:0 auto; }
+    nav { min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--line); }
+    .brand { display:flex;align-items:center;gap:11px;font-size:15px;font-weight:900;line-height:1.05;text-transform:uppercase; }
+    .mark { width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--lime);border-radius:50%;color:var(--lime);font-family:Georgia,serif;font-size:19px;transform:rotate(-8deg); }
+    .nav-links { display:flex;align-items:center;gap:16px;font-size:13px;font-weight:800;text-transform:uppercase; }
+    main { padding:48px 0 70px; }
+    h1,h2,h3 { font-family:Impact,"Arial Black",Arial,sans-serif;text-transform:uppercase; }
+    h1 { margin:10px 0 16px;font-size:clamp(48px,7vw,82px);line-height:.9; }
+    h1 span { color:var(--lime); }
+    .intro { max-width:690px;color:#d2d0c7;line-height:1.55; }
+    .notice { display:inline-block;margin-top:8px;padding:9px 12px;border:1px solid rgba(216,255,56,.45);color:var(--lime);font-size:12px;font-weight:800; }
+    .community-grid { display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:30px; }
+    .profile,.ideas { border:2px solid var(--line);border-radius:8px;background:rgba(17,17,17,.82); }
+    .profile { align-self:start;overflow:hidden; }
+    .cover { height:130px;background:linear-gradient(135deg,var(--lime),#586b9e 52%,var(--orange));position:relative; }
+    .avatar { position:absolute;width:94px;height:94px;left:18px;bottom:-47px;display:grid;place-items:center;border:4px solid var(--ink);border-radius:50%;background:var(--orange);color:var(--ink);font-family:Impact,"Arial Black",Arial,sans-serif;font-size:34px;text-transform:uppercase; }
+    .profile-body { padding:58px 18px 18px; }
+    .profile-body h2 { margin:0 0 7px;font-size:30px;line-height:1; }
+    .profile-body p { min-height:54px;color:var(--muted);font-size:14px;line-height:1.5; }
+    .profile-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0; }
+    .profile-stats span { padding:9px 4px;border:1px solid var(--line);font-size:11px;text-align:center;text-transform:uppercase; }
+    .profile-stats strong { display:block;margin-bottom:3px;color:var(--lime);font-size:16px; }
+    .button { width:100%;min-height:42px;border:1px solid var(--lime);border-radius:3px;background:var(--lime);color:var(--ink);cursor:pointer;font-size:12px;font-weight:900;text-transform:uppercase; }
+    .profile-form { display:none;padding:18px;border-top:1px solid var(--line); }
+    .profile-form.open { display:grid;gap:10px; }
+    label { display:grid;gap:5px;font-size:11px;font-weight:900;text-transform:uppercase; }
+    input,textarea,select { width:100%;border:1px solid #555;border-radius:3px;background:#171717;color:var(--paper);padding:11px;resize:vertical; }
+    input:focus,textarea:focus,select:focus { outline:2px solid var(--lime);outline-offset:1px; }
+    textarea { min-height:82px; }
+    .idea-head { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line); }
+    .idea-head h2 { margin:0;font-size:26px; }
+    .idea-form { display:grid;grid-template-columns:1fr 140px 84px;gap:8px;padding:14px;border-bottom:1px solid var(--line); }
+    .idea-form input { min-width:0; }
+    .idea-form button { border:1px solid var(--lime);border-radius:3px;background:var(--lime);color:var(--ink);cursor:pointer;font-weight:900;text-transform:uppercase; }
+    .idea-list { display:grid;gap:10px;padding:14px; }
+    .idea-card { display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px;border:1px solid var(--line);border-radius:5px;background:rgba(243,239,228,.025); }
+    .idea-card strong { display:block;margin-bottom:5px;text-transform:uppercase; }
+    .idea-card p { margin:0;color:var(--muted);font-size:14px;line-height:1.45; }
+    .idea-card small { color:var(--lime);font-size:10px;font-weight:900;text-transform:uppercase; }
+    .vote { min-width:64px;align-self:start;border:1px solid var(--lime);border-radius:3px;background:transparent;color:var(--lime);cursor:pointer;font-weight:900; }
+    .vote:hover { background:var(--lime);color:var(--ink); }
+    footer { border-top:2px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:13px; }
+    @media(max-width:800px) {
+      .shell { width:min(100% - 28px,1120px); }
+      nav { min-height:74px; }
+      .nav-links a:not(.button-link) { display:none; }
+      main { padding-top:38px; }
+      .community-grid { grid-template-columns:1fr; }
+      .idea-form { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bird-background" class="bird-background" aria-hidden="true"></canvas>
+  <header class="shell">
+    <nav>
+      <a class="brand" href="/"><span class="mark">DB</span><span>Dirty Birdy<br>Productions</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/rides.html">Ride board</a>
+        <a href="/vr.html">VR</a>
+        <a href="mailto:hello@dirtybirdyproductions.com" class="button-link">Email</a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell">
+    <h1>Make the brand.<br><span>Add the next idea.</span></h1>
+    <p class="intro">Create a simple local profile and suggest where the Dirty Birdy world should go next. Profile and ideas save in this browser only; live public profiles need accounts and a server.</p>
+    <div class="notice">LOCAL CREATOR MODE &mdash; human ideas first</div>
+
+    <section class="community-grid" aria-label="Editable profile and community ideas">
+      <aside class="profile">
+        <div class="cover" id="cover">
+          <div class="avatar" id="avatar">DB</div>
+        </div>
+        <div class="profile-body">
+          <h2 id="display-name">Dirty Birdy Rider</h2>
+          <p id="display-bio">Add your name, riding style, and favorite kind of adventure.</p>
+          <div class="profile-stats">
+            <span><strong id="ride-count">0</strong>Rides</span>
+            <span><strong id="idea-count">0</strong>Ideas</span>
+            <span><strong id="friend-count">0</strong>Friends</span>
+          </div>
+          <button class="button" id="edit-profile" type="button">ES: Edit profile</button>
+        </div>
+        <form class="profile-form" id="profile-form">
+          <label>Display name<input id="name-input" maxlength="40" autocomplete="nickname"></label>
+          <label>Bio<textarea id="bio-input" maxlength="180"></textarea></label>
+          <label>Theme
+            <select id="theme-input">
+              <option value="lime">Lime / classic</option>
+              <option value="orange">Orange / hot</option>
+              <option value="blue">Blue / night</option>
+              <option value="custom">Custom colors</option>
+            </select>
+          </label>
+          <button class="button" type="submit">ES: Save profile</button>
+        </form>
+      </aside>
+
+      <section class="ideas" aria-labelledby="ideas-title">
+        <div class="idea-head">
+          <h2 id="ideas-title">Idea board</h2>
+        </div>
+        <form class="idea-form" id="idea-form">
+          <input id="idea-input" maxlength="180" placeholder="Suggest a ride, video, merch, VR world..." required>
+          <select id="idea-category" aria-label="Idea category">
+            <option>Ride</option>
+            <option>Video</option>
+            <option>Merch</option>
+            <option>VR / 3D</option>
+            <option>Community</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+        <div class="idea-list" id="idea-list"></div>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">&copy; 2026 Dirty Birdy Productions. <a href="mailto:hello@dirtybirdyproductions.com">hello@dirtybirdyproductions.com</a></div>
+  </footer>
+  <div class="action-wheel" aria-label="Quick navigation wheel">
+    <div class="wheel-options">
+      <a class="wheel-option" href="/" aria-label="Home">Home</a>
+      <a class="wheel-option" href="/rides.html" aria-label="Ride board">Ride<br>board</a>
+      <a class="wheel-option" href="/vr.html" aria-label="VR page">VR</a>
+      <a class="wheel-option" href="/agents.html" aria-label="AI crew">AI<br>crew</a>
+      <a class="wheel-option" href="/#merch" aria-label="Merchandise">Shop</a>
+    </div>
+    <button class="wheel-toggle" type="button" aria-label="Open quick navigation" aria-expanded="false">Menu</button>
+  </div>
+  <script src="/action-wheel.js"></script>
+  <script src="/bird-background.js"></script>
+  <script>
+    const profileForm = document.querySelector("#profile-form");
+    const editProfile = document.querySelector("#edit-profile");
+    const ideaForm = document.querySelector("#idea-form");
+    const ideaList = document.querySelector("#idea-list");
+
+    const storedProfile = JSON.parse(localStorage.getItem("dirtyBirdyProfile") || "null");
+    const profile = storedProfile || {
+      name: "Dirty Birdy Rider",
+      bio: "Add your name, riding style, and favorite kind of adventure.",
+      theme: "lime"
+    };
+    let ideas = JSON.parse(localStorage.getItem("dirtyBirdyIdeas") || "[]");
+
+    function applyProfile() {
+      document.querySelector("#display-name").textContent = profile.name;
+      document.querySelector("#display-bio").textContent = profile.bio;
+      document.querySelector("#avatar").textContent = profile.name.split(/\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+      document.querySelector("#name-input").value = profile.name;
+      document.querySelector("#bio-input").value = profile.bio;
+      document.querySelector("#theme-input").value = profile.theme;
+      const themes = {
+        lime: ["#d8ff38","#586b9e","#ff5a24"],
+        orange: ["#ff5a24","#d8ff38","#72a0ff"],
+        blue: ["#72a0ff","#d8ff38","#ff5a24"],
+        custom: ["#f3efe4","#d8ff38","#ff5a24"]
+      };
+      const colors = themes[profile.theme] || themes.lime;
+      document.querySelector("#cover").style.background = `linear-gradient(135deg,${colors[0]},${colors[1]} 52%,${colors[2]})`;
+    }
+
+    function renderIdeas() {
+      ideaList.replaceChildren();
+      if (!ideas.length) {
+        const empty = document.createElement("div");
+        empty.className = "idea-card";
+        empty.innerHTML = "<div><strong>No ideas yet</strong><p>Be the first to suggest what Dirty Birdy should build next.</p></div>";
+        ideaList.append(empty);
+      }
+      ideas.forEach((idea, index) => {
+        const card = document.createElement("article");
+        card.className = "idea-card";
+        const copy = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = idea.category;
+        const text = document.createElement("p");
+        text.textContent = idea.text;
+        copy.append(title,text);
+        const vote = document.createElement("button");
+        vote.type = "button";
+        vote.className = "vote";
+        vote.textContent = `+${idea.votes || 0}`;
+        vote.addEventListener("click", () => {
+          ideas[index].votes = (ideas[index].votes || 0) + 1;
+          localStorage.setItem("dirtyBirdyIdeas", JSON.stringify(ideas));
+          renderIdeas();
+        });
+        card.append(copy,vote);
+        ideaList.append(card);
+      });
+      document.querySelector("#idea-count").textContent = ideas.length;
+    }
+
+    editProfile.addEventListener("click", () => {
+      profileForm.classList.toggle("open");
+      editProfile.textContent = profileForm.classList.contains("open") ? "ES: Close" : "ES: Edit profile";
+    });
+
+    profileForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      profile.name = document.querySelector("#name-input").value.trim() || "Dirty Birdy Rider";
+      profile.bio = document.querySelector("#bio-input").value.trim() || "Riding, building, and creating with the crew.";
+      profile.theme = document.querySelector("#theme-input").value;
+      localStorage.setItem("dirtyBirdyProfile", JSON.stringify(profile));
+      applyProfile();
+      profileForm.classList.remove("open");
+      editProfile.textContent = "ES: Edit profile";
+    });
+
+    ideaForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.querySelector("#idea-input");
+      const category = document.querySelector("#idea-category").value;
+      if (!input.value.trim()) return;
+      ideas.unshift({ category, text: input.value.trim(), votes: 0 });
+      localStorage.setItem("dirtyBirdyIdeas", JSON.stringify(ideas));
+      input.value = "";
+      renderIdeas();
+    });
+
+    applyProfile();
+    renderIdeas();
+  </script>
+</body>
+</html>
