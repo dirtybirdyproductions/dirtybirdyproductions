@@ -393,6 +393,68 @@
     .npc-console p { color: var(--muted); font-size: 15px; line-height: 1.6; }
     .npc-note { padding-top: 14px; border-top: 1px solid rgba(241,238,231,.12); color: var(--muted); font-size: 11px; line-height: 1.5; }
 
+    .avatar-lobby {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+      margin: 0 0 42px;
+    }
+
+    .avatar-card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border: 1px solid rgba(241,238,231,.16);
+      border-radius: 10px;
+      background: rgba(241,238,231,.035);
+    }
+
+    .avatar-preview {
+      position: relative;
+      height: 118px;
+      display: grid;
+      place-items: end center;
+      overflow: hidden;
+      border-radius: 7px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(114,160,255,.38), transparent 18%),
+        linear-gradient(#17233b 0 72%, #0b1018 73%);
+    }
+
+    .avatar-body {
+      width: 46px;
+      height: 78px;
+      margin-bottom: -8px;
+      border: 2px solid var(--lime);
+      border-radius: 24px 24px 8px 8px;
+      background: linear-gradient(145deg,#586b9e,#1d2947);
+      box-shadow: 0 0 24px rgba(114,160,255,.24);
+    }
+
+    .avatar-body::before {
+      content: "";
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      left: 50%;
+      top: 22px;
+      border: 2px solid var(--lime);
+      border-radius: 50%;
+      background: #bad1ff;
+      transform: translateX(-50%);
+    }
+
+    .avatar-card.agent .avatar-preview {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(199,255,61,.32), transparent 18%),
+        linear-gradient(#17233b 0 72%, #0b1018 73%);
+    }
+
+    .avatar-card h3 { margin: 9px 0 3px; font-size: 16px; }
+    .avatar-card p { margin: 0; color: var(--muted); font-size: 11px; }
+
     @media (max-width: 820px) {
       .universe-layout { grid-template-columns: 1fr; }
       .universe-stage, .npc-console { min-height: 330px; }
@@ -513,6 +575,7 @@
       .visual { justify-self: center; max-height: 480px; }
       .projects { grid-template-columns: 1fr; }
       .universe-stage { min-height: 300px; }
+      .avatar-lobby { grid-template-columns: repeat(2,1fr); }
       .npc-guide { top: 10%; left: 4%; }
       .npc-rookie { right: 3%; bottom: 20%; }
       .npc-dj { bottom: 8%; left: 7%; }
@@ -591,6 +654,19 @@
         </div>
         <div class="npc-note">Demo character only. No tracking, account, or live AI connection. A human controls what becomes a real experience.</div>
       </aside>
+    </div>
+  </section>
+  <section class="shell" aria-labelledby="avatar-lobby-title">
+    <div class="universe-heading">
+      <div class="eyebrow">One shared world</div>
+      <h2 id="avatar-lobby-title">Human &amp; <span>AI avatars.</span></h2>
+      <p>Preview the people, guides, and AI characters that could share a future VR lobby. Humans choose the direction; agents offer choices and reactions.</p>
+    </div>
+    <div class="avatar-lobby">
+      <article class="avatar-card"><div class="avatar-preview"><span class="avatar-body"></span></div><h3>Human Rider</h3><p>Free avatar preview</p></article>
+      <article class="avatar-card agent"><div class="avatar-preview"><span class="avatar-body"></span></div><h3>Trail Guide AI</h3><p>Preset route helper</p></article>
+      <article class="avatar-card agent"><div class="avatar-preview"><span class="avatar-body"></span></div><h3>World Builder AI</h3><p>Preset idea helper</p></article>
+      <article class="avatar-card"><div class="avatar-preview"><span class="avatar-body"></span></div><h3>Community Creator</h3><p>Editable local preview</p></article>
     </div>
   </section>
   <div class="sbs-mode" id="sbs-mode" aria-hidden="true">
