@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090d12">
   <title>Dirty Birdy VR | Immersive Experiences</title>
   <meta name="description" content="Original virtual reality worlds and immersive experiences from Dirty Birdy Productions.">
+  <link rel="stylesheet" href="/action-wheel.css">
   <style>
     :root {
       --ink: #090d12;
@@ -609,6 +610,17 @@
   <footer class="shell" style="border-top: 1px solid rgba(241,238,231,.12); padding: 28px 0 38px; color: var(--muted); font-size: 13px;">
     &copy; 2026 Dirty Birdy Productions. All rights reserved.
   </footer>
+  <div class="action-wheel" aria-label="Quick navigation wheel">
+    <div class="wheel-options">
+      <a class="wheel-option" href="/" aria-label="Home">Home</a>
+      <a class="wheel-option" href="/rides.html" aria-label="Ride board">Ride<br>board</a>
+      <a class="wheel-option" href="/#merch" aria-label="Merchandise">Shop</a>
+      <a class="wheel-option" href="/agents.html" aria-label="AI crew">AI<br>crew</a>
+      <a class="wheel-option" href="https://www.youtube.com/results?search_query=Dirty+Birdy+Productions" target="_blank" rel="noopener" aria-label="YouTube">You<br>Tube</a>
+    </div>
+    <button class="wheel-toggle" type="button" aria-label="Open quick navigation" aria-expanded="false">Menu</button>
+  </div>
+  <script src="/action-wheel.js"></script>
   <script>
     const modeToggle = document.querySelector("#mode-toggle");
     const sbsMode = document.querySelector("#sbs-mode");
