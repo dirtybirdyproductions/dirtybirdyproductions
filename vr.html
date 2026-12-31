@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d12">
+  <title>Dirty Birdy VR | Immersive Experiences</title>
+  <meta name="description" content="Original virtual reality worlds and immersive experiences from Dirty Birdy Productions.">
+  <style>
+    :root {
+      --ink: #090d12;
+      --paper: #f1eee7;
+      --lime: #c7ff3d;
+      --orange: #ff6238;
+      --blue: #72a0ff;
+      --muted: #aeb5bd;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(114,160,255,.14), transparent 24rem),
+        var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(241,238,231,.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(241,238,231,.3);
+      border-radius: 50%;
+      color: var(--lime);
+      font-family: Georgia, serif;
+      font-size: 25px;
+      transform: rotate(-8deg);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--paper); }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 44px;
+      padding: 72px 0 52px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--lime);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .82;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    h1 em {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--paper);
+      font-family: Georgia, serif;
+      font-weight: 400;
+      text-transform: none;
+      transform: translateX(48px);
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin: 34px 0 28px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .hero-actions { display: flex; gap: 12px; }
+    .button.secondary { background: transparent; border-color: rgba(241,238,231,.24); color: var(--paper); }
+
+    .visual {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 540px;
+      width: min(100%, 440px);
+      justify-self: end;
+      overflow: hidden;
+      border: 1px solid rgba(241,238,231,.16);
+      border-radius: 220px 220px 24px 24px;
+      background:
+        linear-gradient(160deg, transparent 55%, rgba(9,13,18,.82)),
+        radial-gradient(circle at 50% 38%, #bad1ff 0 8%, #586b9e 9% 20%, #1d2947 21% 36%, transparent 37%),
+        linear-gradient(135deg, #17233b, #0b1018);
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      width: 68%;
+      height: 68%;
+      left: 16%;
+      top: 22%;
+      border: 1px solid rgba(199,255,61,.8);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(114,160,255,.32), inset 0 0 50px rgba(199,255,61,.08);
+      transform: rotate(-18deg) skewY(12deg);
+    }
+
+    .visual::after {
+      content: "PLAY / MOVE / FEEL";
+      position: absolute;
+      left: 28px;
+      bottom: 26px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      padding: 36px 0 80px;
+    }
+
+    .card {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 1px solid rgba(241,238,231,.12);
+      border-radius: 18px;
+      background: rgba(241,238,231,.025);
+    }
+
+    .card span { color: var(--muted); font-size: 12px; }
+    .card h2 { max-width: 220px; margin: 0; font-family: Georgia, serif; font-size: 32px; line-height: 1; }
+    .card:nth-child(2) h2 { color: var(--lime); }
+    .card:nth-child(3) h2 { color: var(--blue); }
+
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      nav { height: 76px; }
+      .nav-links a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      h1 { font-size: clamp(56px,18vw,88px); }
+      h1 em { transform: translateX(18px); }
+      .hero-copy { font-size: 16px; }
+      .visual { justify-self: center; max-height: 480px; }
+      .projects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="/"><span class="mark">DB</span><span>Dirty Birdy<br>Productions</span></a>
+      <div class="nav-links">
+        <a href="/">Dirt Bikes</a>
+        <a href="#projects">Projects</a>
+        <a class="button" href="mailto:hello@dirtybirdyproductions.com">Start a project</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">VR studio</div>
+        <h1>Reality is <em>boring.</em></h1>
+        <p class="hero-copy">Dirty Birdy Productions creates original worlds, interactive stories, and immersive VR experiences.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">Explore worlds</a>
+          <a class="button secondary" href="/">View dirt bikes</a>
+        </div>
+      </div>
+      <div class="visual" role="img" aria-label="Abstract virtual world"></div>
+    </section>
+
+    <section class="shell projects" id="projects" aria-label="VR projects">
+      <article class="card"><span>01 / VR</span><h2>Immersive Experiences</h2></article>
+      <article class="card"><span>02 / INTERACTIVE</span><h2>Playable Stories</h2></article>
+      <article class="card"><span>03 / ORIGINAL</span><h2>World Building</h2></article>
+    </section>
+  </main>
+</body>
+</html>
