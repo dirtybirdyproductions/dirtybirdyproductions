@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Dirty Birdy Ride Board | Trails & Group Rides</title>
+  <meta name="description" content="Explore live trail maps and plan Dirty Birdy dirt bike group rides.">
+  <style>
+    :root {
+      --black:#111111;
+      --cream:#f3efe4;
+      --lime:#d8ff38;
+      --orange:#ff5a24;
+      --gray:#aaa99f;
+      --line:rgba(243,239,228,.18);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      color:var(--cream);
+      background:
+        linear-gradient(rgba(17,17,17,.94),rgba(17,17,17,.98)),
+        repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.025) 39px 40px),
+        var(--black);
+      font-family:Arial,sans-serif;
+    }
+    a { color:inherit;text-decoration:none; }
+    button, input { font:inherit; }
+    .shell { width:min(1120px,calc(100% - 40px)); margin:0 auto; }
+    nav {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:2px solid var(--line);
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:15px;
+      font-weight:900;
+      line-height:1.05;
+      text-transform:uppercase;
+    }
+    .mark {
+      width:44px;height:44px;display:grid;place-items:center;
+      border:3px solid var(--lime);border-radius:50%;
+      color:var(--lime);font-family:Georgia,serif;font-size:19px;
+      transform:rotate(-8deg);
+    }
+    .back {
+      min-height:42px;display:inline-flex;align-items:center;gap:8px;
+      padding:0 14px;border:1px solid var(--lime);border-radius:3px;
+      color:var(--lime);font-size:13px;font-weight:900;text-transform:uppercase;
+    }
+    main { padding:54px 0 70px; }
+    .eyebrow { color:var(--lime);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase; }
+    h1,h2,h3 { font-family:Impact,"Arial Black",Arial,sans-serif;text-transform:uppercase; }
+    h1 { margin:12px 0 14px;font-size:clamp(52px,8vw,92px);line-height:.88;letter-spacing:-.04em; }
+    h1 span { color:var(--orange); }
+    .intro { max-width:690px;color:#d2d0c7;font-size:17px;line-height:1.55; }
+    .board {
+      display:grid;
+      grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr);
+      gap:16px;
+      margin-top:34px;
+    }
+    .map-panel,.ride-panel {
+      border:2px solid var(--line);
+      border-radius:8px;
+      background:rgba(243,239,228,.035);
+    }
+    .map-head,.panel-head {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      min-height:62px;padding:12px 16px;border-bottom:1px solid var(--line);
+    }
+    .map-head h2,.panel-head h2 { margin:0;font-size:24px; }
+    .live {
+      display:inline-flex;align-items:center;gap:7px;
+      color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .live::before { content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime); }
+    .map {
+      position:relative;min-height:430px;overflow:hidden;
+      background:
+        radial-gradient(circle at 20% 32%,rgba(216,255,56,.16),transparent 12%),
+        radial-gradient(circle at 72% 68%,rgba(255,90,36,.14),transparent 14%),
+        linear-gradient(145deg,rgba(255,255,255,.03) 25%,transparent 25%) 0 0/42px 42px,
+        linear-gradient(35deg,#1a2019,#101713);
+    }
+    .map::before {
+      content:"";position:absolute;inset:-80px;
+      background:
+        repeating-radial-gradient(circle at 55% 48%,transparent 0 44px,rgba(216,255,56,.13) 45px 46px);
+      transform:rotate(-12deg);
+    }
+    .trail {
+      position:absolute;z-index:1;
+      height:7px;border:2px solid var(--lime);border-radius:999px;
+      box-shadow:0 0 14px rgba(216,255,56,.35);
+      transform-origin:left center;
+    }
+    .trail-a { width:38%;left:12%;top:62%;transform:rotate(-18deg); }
+    .trail-b { width:28%;left:43%;top:43%;transform:rotate(28deg);border-color:var(--orange);box-shadow:0 0 14px rgba(255,90,36,.35); }
+    .trail-c { width:34%;left:23%;top:28%;transform:rotate(11deg);border-style:dashed; }
+    .map-pin {
+      position:absolute;z-index:2;width:18px;height:18px;
+      border:3px solid var(--cream);border-radius:50% 50% 50% 0;
+      background:var(--lime);box-shadow:0 0 16px rgba(216,255,56,.7);
+      transform:rotate(-45deg);
+    }
+    .pin-a { left:19%;top:57%; }
+    .pin-b { right:18%;bottom:29%; }
+    .map-actions {
+      position:absolute;z-index:3;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .map-button,.ride-button {
+      min-height:42px;display:inline-flex;align-items:center;justify-content:center;
+      padding:0 13px;border:1px solid var(--lime);border-radius:3px;
+      background:var(--lime);color:var(--black);font-size:12px;font-weight:900;text-transform:uppercase;
+    }
+    .map-button.secondary {
+      border-color:var(--line);background:rgba(17,17,17,.88);color:var(--cream);
+    }
+    .ride-panel { height:fit-content; }
+    .ride-list { display:grid;gap:10px;padding:14px; }
+    .ride-card {
+      display:block;padding:14px;border:1px solid var(--line);border-radius:5px;
+      transition:border-color .15s,transform .15s;
+    }
+    .ride-card:hover { border-color:var(--lime);transform:translateY(-2px); }
+    .ride-card strong { display:block;margin-bottom:5px;font-size:15px;text-transform:uppercase; }
+    .ride-card span { color:var(--gray);font-size:12px;line-height:1.5; }
+    .ride-card.featured { background:var(--orange);border-color:var(--orange);color:var(--black); }
+    .ride-card.featured span { color:#35170d; }
+    .tool-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px; }
+    .tool {
+      min-height:150px;padding:18px;border:1px solid var(--line);border-radius:6px;
+      background:rgba(243,239,228,.035);
+    }
+    .tool h3 { margin:0 0 8px;font-size:24px;line-height:1; }
+    .tool p { margin:0 0 15px;color:var(--gray);font-size:13px;line-height:1.5; }
+    footer { border-top:2px solid var(--line);padding:24px 0 34px;color:var(--gray);font-size:13px; }
+    @media (max-width:820px) {
+      .shell { width:min(100% - 28px,1120px); }
+      nav { min-height:74px; }
+      .back { min-height:38px;font-size:11px; }
+      main { padding-top:42px; }
+      .board,.tool-grid { grid-template-columns:1fr; }
+      .map { min-height:340px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <nav aria-label="Ride board navigation">
+      <a class="brand" href="/" aria-label="Dirty Birdy home">
+        <span class="mark">DB</span>
+        <span>Dirty Birdy<br>Productions</span>
+      </a>
+      <a class="back" href="/" aria-label="Back to home page">&larr; Back board</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="eyebrow">Dirty Birdy / Ride navigation</div>
+    <h1>Find the line.<br><span>Bring the crew.</span></h1>
+    <p class="intro">Open live map tools, plan a legal trail ride, and choose a group outing. Always verify land access and conditions before leaving.</p>
+
+    <section class="board" aria-label="Trail map and group rides">
+      <div class="map-panel">
+        <div class="map-head">
+          <h2>Live trail board</h2>
+          <span class="live">Map tools</span>
+        </div>
+        <div class="map" role="img" aria-label="Illustrative trail board for navigation links">
+          <span class="trail trail-a"></span>
+          <span class="trail trail-b"></span>
+          <span class="trail trail-c"></span>
+          <span class="map-pin pin-a"></span>
+          <span class="map-pin pin-b"></span>
+          <div class="map-actions">
+            <a class="map-button" href="https://www.onxmaps.com/offroad/app" target="_blank" rel="noopener">Open onX Offroad</a>
+            <a class="map-button secondary" href="https://www.google.com/maps/search/dirt+bike+trails" target="_blank" rel="noopener">Search trails</a>
+            <a class="map-button secondary" href="https://www.alltrails.com/" target="_blank" rel="noopener">Check conditions</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ride-panel">
+        <div class="panel-head"><h2>Ride lineup</h2></div>
+        <div class="ride-list">
+          <a class="ride-card featured" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener">
+            <strong>Next group ride</strong>
+            <span>Add your own date, location, and crew details.</span>
+          </a>
+          <a class="ride-card" href="https://maps.google.com/" target="_blank" rel="noopener">
+            <strong>Meet-point map</strong>
+            <span>Open Google Maps and share a legal meet location.</span>
+          </a>
+          <a class="ride-card" href="https://www.onxmaps.com/offroad/app/gps-tracking" target="_blank" rel="noopener">
+            <strong>Track the ride</strong>
+            <span>Use offline maps and GPS before areas lose service.</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tool-grid" aria-label="Ride tools">
+      <article class="tool">
+        <h3>Trail access</h3>
+        <p>Confirm whether the trail is open, public, private, or permit-required.</p>
+        <a class="ride-button" href="https://www.blm.gov/programs/recreation" target="_blank" rel="noopener">Public lands</a>
+      </article>
+      <article class="tool">
+        <h3>Crew meetup</h3>
+        <p>Share the route and meetup point without publishing private addresses.</p>
+        <a class="ride-button" href="sms:?&body=Dirty%20Birdy%20ride%20plan%3A%20Add%20the%20meetup%2C%20time%2C%20and%20legal%20trail%20link." target="_blank" rel="noopener">Text crew</a>
+      </article>
+      <article class="tool">
+        <h3>Safety check</h3>
+        <p>Helmet, gear, fuel, weather, and emergency plan before every ride.</p>
+        <a class="ride-button" href="https://www.weather.gov/" target="_blank" rel="noopener">Check weather</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">&copy; 2026 Dirty Birdy Productions. All rights reserved. / Ride responsibly and follow local rules.</div>
+  </footer>
+</body>
+</html>
