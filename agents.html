@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Dirty Birdy AI Crew | Human-led ideas</title>
+  <meta name="description" content="Try the Dirty Birdy sample AI crew for ride, video, and merch ideas. People stay in charge.">
+  <style>
+    :root {
+      --black: #111111;
+      --cream: #f3efe4;
+      --lime: #d8ff38;
+      --orange: #ff5a24;
+      --gray: #aaa99f;
+      --line: rgba(243,239,228,.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background:
+        linear-gradient(rgba(17,17,17,.9), rgba(17,17,17,.97)),
+        repeating-linear-gradient(115deg, transparent 0 38px, rgba(255,255,255,.025) 39px 40px),
+        var(--black);
+      font-family: Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--lime);
+      border-radius: 50%;
+      color: var(--lime);
+      font-family: Georgia, serif;
+      font-size: 19px;
+      transform: rotate(-8deg);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--lime); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid var(--lime);
+      border-radius: 3px;
+      color: var(--lime);
+    }
+
+    main { padding: 58px 0 78px; }
+    .eyebrow { color: var(--lime); font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Impact, "Arial Black", Arial, sans-serif; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 14px 0; font-size: clamp(50px, 8vw, 92px); line-height: .88; letter-spacing: -.04em; }
+    h1 span { color: var(--orange); }
+    .intro { max-width: 700px; color: #d2d0c7; font-size: 17px; line-height: 1.6; }
+    .notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border: 1px solid rgba(216,255,56,.45);
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .agent-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 34px 0 50px; }
+    .agent {
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 2px solid var(--line);
+      background: rgba(243,239,228,.035);
+    }
+    .agent-label { color: var(--lime); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .agent h2 { margin: 18px 0 8px; font-size: 28px; line-height: 1; }
+    .agent p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.5; }
+
+    .workspace { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: start; }
+    .human-control { padding: 26px; background: var(--orange); color: var(--black); }
+    .human-control h2 { margin: 0 0 12px; font-size: 36px; line-height: .95; }
+    .human-control p { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.55; }
+    .human-control ul { padding-left: 18px; margin: 18px 0 0; font-size: 14px; font-weight: 700; line-height: 1.8; }
+
+    .demo {
+      overflow: hidden;
+      border: 2px solid var(--line);
+      background: #191919;
+    }
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .demo-header h2 { margin: 0; font-size: 20px; }
+    .demo-badge { color: var(--lime); font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    .messages { min-height: 220px; max-height: 340px; overflow-y: auto; padding: 18px; }
+    .message { max-width: 90%; margin: 0 0 13px; padding: 12px 14px; border-radius: 3px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.agent-message { background: #272727; color: var(--cream); }
+    .message.user-message { margin-left: auto; background: var(--lime); color: var(--black); }
+    .message-label { display: block; margin-bottom: 4px; color: var(--gray); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+    .quick-prompts button {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .quick-prompts button:hover { border-color: var(--lime); color: var(--lime); }
+    .chat-form { display: flex; gap: 8px; padding: 0 18px 18px; }
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px;
+      border: 1px solid #555;
+      border-radius: 2px;
+      background: #101010;
+      color: var(--cream);
+      font: inherit;
+    }
+    .chat-form input:focus { outline: 2px solid var(--lime); outline-offset: 1px; }
+    .chat-form button {
+      padding: 0 16px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--lime);
+      color: var(--black);
+      cursor: pointer;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    footer { border-top: 2px solid var(--line); padding: 24px 0 34px; color: var(--gray); font-size: 13px; }
+    @media (max-width: 780px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      nav { min-height: 74px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.pill) { display: none; }
+      main { padding-top: 42px; }
+      .agent-grid, .workspace { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Dirty Birdy Productions home">
+        <span class="mark">DB</span>
+        <span>Dirty Birdy<br>Productions</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Dirt Bikes</a>
+        <a href="/vr.html">VR</a>
+        <a href="#agents">The crew</a>
+        <a class="pill" href="#demo">Try the demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <div class="eyebrow">People first / ideas together</div>
+    <h1>Human spark.<br><span>AI assist.</span></h1>
+    <p class="intro">
+      Meet the sample Dirty Birdy idea crew. Try a prompt for a ride, video, or merch concept.
+      This demo uses preset replies in your browser; it is not connected to a live AI service.
+    </p>
+    <div class="notice">DEMO ONLY &mdash; no messages leave this page</div>
+
+    <section class="agent-grid" id="agents" aria-label="Sample agent roles">
+      <article class="agent">
+        <div class="agent-label">Draft helper / Ride ideas</div>
+        <div>
+          <h2>Trail Scout</h2>
+          <p>Offers sample ride-video concepts and planning prompts for people to review.</p>
+        </div>
+      </article>
+      <article class="agent">
+        <div class="agent-label">Draft helper / Content</div>
+        <div>
+          <h2>Clip Coach</h2>
+          <p>Suggests a hook, title, or shot list. A person chooses what fits the channel.</p>
+        </div>
+      </article>
+      <article class="agent">
+        <div class="agent-label">Draft helper / Merch</div>
+        <div>
+          <h2>Gear Maker</h2>
+          <p>Brainstorms sample slogans and product ideas without placing orders or publishing.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="workspace" id="demo">
+      <aside class="human-control">
+        <h2>Humans call the shots.</h2>
+        <p>Agents can help people explore ideas. They do not make decisions for riders or the business.</p>
+        <ul>
+          <li>People approve every real post and product.</li>
+          <li>No publishing, messages, or purchases happen here.</li>
+          <li>Real AI and background automations are not connected.</li>
+        </ul>
+      </aside>
+
+      <div class="demo">
+        <div class="demo-header">
+          <h2>Try the idea crew</h2>
+          <span class="demo-badge">Sample mode</span>
+        </div>
+        <div class="messages" id="messages" role="log" aria-live="polite">
+          <div class="message agent-message">
+            <span class="message-label">Dirty Birdy sample crew</span>
+            Pick a prompt or ask for a ride, video, or merch idea. Replies are preset examples, not live AI.
+          </div>
+        </div>
+        <div class="quick-prompts" aria-label="Example prompts">
+          <button type="button" data-prompt="Give me a dirt bike video idea">Video idea</button>
+          <button type="button" data-prompt="Suggest a merch design">Merch idea</button>
+          <button type="button" data-prompt="Suggest a ride day idea">Ride idea</button>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label for="prompt" hidden>Your idea prompt</label>
+          <input id="prompt" name="prompt" maxlength="240" placeholder="What should we brainstorm?" autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">&copy; 2026 Dirty Birdy Productions. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const messages = document.querySelector("#messages");
+    const form = document.querySelector("#chat-form");
+    const input = document.querySelector("#prompt");
+
+    function addMessage(label, text, kind) {
+      const message = document.createElement("div");
+      message.className = `message ${kind}`;
+      const heading = document.createElement("span");
+      heading.className = "message-label";
+      heading.textContent = label;
+      const content = document.createElement("span");
+      content.textContent = text;
+      message.append(heading, content);
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function sampleReply(prompt) {
+      const idea = prompt.toLowerCase();
+      if (idea.includes("merch") || idea.includes("shirt") || idea.includes("sticker") || idea.includes("hoodie")) {
+        return "Gear Maker draft: try a bold Dirty Birdy logo tee with a simple trail-map graphic on the back. A person should review the artwork, cost, and product before anything goes on sale.";
+      }
+      if (idea.includes("video") || idea.includes("youtube") || idea.includes("film") || idea.includes("clip")) {
+        return "Clip Coach draft: open with the best ride moment, then show the setup, a few highlights, and the crew's favorite part. Possible title: “One Trail, Three Lines.” A person edits and approves the final video.";
+      }
+      if (idea.includes("ride") || idea.includes("trail") || idea.includes("bike")) {
+        return "Trail Scout draft: plan a themed ride-day video with a route chosen for the group's experience, a gear check, and a short recap at the end. Riders choose the location and follow local rules.";
+      }
+      return "Idea crew draft: tell us whether you want a ride, video, or merch idea and we can show a matching sample. A real person decides what to use.";
+    }
+
+    function sendPrompt(prompt) {
+      const value = prompt.trim();
+      if (!value) return;
+      addMessage("You", value, "user-message");
+      addMessage("Sample crew", sampleReply(value), "agent-message");
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendPrompt(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    document.querySelectorAll("[data-prompt]").forEach((button) => {
+      button.addEventListener("click", () => sendPrompt(button.dataset.prompt));
+    });
+  </script>
+</body>
+</html>
