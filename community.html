@@ -24,6 +24,16 @@
     h1 span { color:var(--lime); }
     .intro { max-width:690px;color:#d2d0c7;line-height:1.55; }
     .notice { display:inline-block;margin-top:8px;padding:9px 12px;border:1px solid rgba(216,255,56,.45);color:var(--lime);font-size:12px;font-weight:800; }
+    .creator-board { grid-column:1/-1;padding:18px;border:2px solid var(--lime);border-radius:8px;background:rgba(17,17,17,.88); }
+    .creator-board h2 { margin:0 0 8px;font-size:30px; }
+    .creator-board p { margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.5; }
+    .creator-form { display:grid;grid-template-columns:1fr 1fr 150px;gap:9px; }
+    .creator-form textarea { grid-column:1/-1;min-height:82px; }
+    .creator-form button { border:1px solid var(--lime);border-radius:3px;background:var(--lime);color:var(--ink);cursor:pointer;font-weight:900;text-transform:uppercase; }
+    .creator-list { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px; }
+    .creator-card { padding:12px;border:1px solid var(--line);border-radius:5px;background:rgba(243,239,228,.025); }
+    .creator-card strong { display:block;margin-bottom:5px;text-transform:uppercase; }
+    .creator-card p { margin:0;color:var(--muted);font-size:13px; }
     .community-grid { display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:30px; }
     .evolution { grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:2px; }
     .evolution-card { position:relative;padding:18px;border:2px solid var(--line);border-radius:8px;background:rgba(17,17,17,.82); }
@@ -69,6 +79,8 @@
       main { padding-top:38px; }
       .community-grid { grid-template-columns:1fr; }
       .evolution { grid-template-columns:1fr; }
+      .creator-form,.creator-list { grid-template-columns:1fr; }
+      .creator-form textarea { grid-column:auto; }
       .idea-form { grid-template-columns:1fr; }
     }
   </style>
@@ -92,6 +104,20 @@
     <div class="notice">LOCAL CREATOR MODE &mdash; human ideas first</div>
 
     <section class="community-grid" aria-label="Editable profile and community ideas">
+      <section class="creator-board" aria-labelledby="creator-title">
+        <h2 id="creator-title">App &amp; game creator submissions</h2>
+        <p>App makers can propose their own dirt bike, VR, 3D, game, tool, or community app. Submissions stay in this browser until a real shared backend is connected.</p>
+        <form class="creator-form" id="creator-form">
+          <input id="creator-name" maxlength="60" placeholder="What should it be called?" required>
+          <input id="creator-type" maxlength="60" placeholder="Ride, VR, game, app, tool, or anything else">
+          <input id="creator-model" maxlength="80" placeholder="Try a $1 idea, free trial, or leave open">
+          <textarea id="creator-description" maxlength="600" placeholder="Describe it naturally. What should people make, play, share, visit, or change?" required></textarea>
+          <input id="creator-link" type="url" placeholder="Optional link">
+          <button type="submit">ES: Add idea</button>
+        </form>
+        <div class="creator-list" id="creator-list"></div>
+      </section>
+
       <section class="evolution" aria-label="Community evolution paths">
         <article class="evolution-card">
           <h3>Ride worlds</h3>
@@ -179,6 +205,8 @@
     const editProfile = document.querySelector("#edit-profile");
     const ideaForm = document.querySelector("#idea-form");
     const ideaList = document.querySelector("#idea-list");
+    const creatorForm = document.querySelector("#creator-form");
+    const creatorList = document.querySelector("#creator-list");
 
     const storedProfile = JSON.parse(localStorage.getItem("dirtyBirdyProfile") || "null");
     const profile = storedProfile || {
@@ -188,6 +216,36 @@
     };
     let ideas = JSON.parse(localStorage.getItem("dirtyBirdyIdeas") || "[]");
     let pathVotes = JSON.parse(localStorage.getItem("dirtyBirdyPathVotes") || '{"Ride worlds":0,"Media worlds":0,"VR worlds":0}');
+    let creatorApps = JSON.parse(localStorage.getItem("dirtyBirdyCreatorApps") || "[]");
+
+    function renderCreatorApps() {
+      creatorList.replaceChildren();
+      if (!creatorApps.length) {
+        const empty = document.createElement("div");
+        empty.className = "creator-card";
+        empty.innerHTML = "<strong>No submissions yet</strong><p>App makers can add a concept for community review.</p>";
+        creatorList.append(empty);
+      }
+      creatorApps.forEach((app) => {
+        const card = document.createElement("article");
+        card.className = "creator-card";
+        const title = document.createElement("strong");
+        title.textContent = `${app.name} / ${app.type}`;
+        const copy = document.createElement("p");
+        copy.textContent = `${app.description} Model: ${app.model}.`;
+        card.append(title, copy);
+        if (app.link) {
+          const link = document.createElement("a");
+          link.href = app.link;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.style.cssText = "display:inline-block;margin-top:8px;color:#d8ff38;font-size:12px;font-weight:900";
+          link.textContent = "Open concept";
+          card.append(link);
+        }
+        creatorList.append(card);
+      });
+    }
 
     function renderPaths() {
       const entries = Object.entries(pathVotes);
@@ -293,9 +351,26 @@
       });
     });
 
+    creatorForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const app = {
+        name: document.querySelector("#creator-name").value.trim(),
+        type: document.querySelector("#creator-type").value.trim() || "Open idea",
+        model: document.querySelector("#creator-model").value.trim() || "Free to evolve",
+        description: document.querySelector("#creator-description").value.trim(),
+        link: document.querySelector("#creator-link").value.trim()
+      };
+      if (!app.name || !app.description) return;
+      creatorApps.unshift(app);
+      localStorage.setItem("dirtyBirdyCreatorApps", JSON.stringify(creatorApps));
+      creatorForm.reset();
+      renderCreatorApps();
+    });
+
     applyProfile();
     renderIdeas();
     renderPaths();
+    renderCreatorApps();
   </script>
 </body>
 </html>
